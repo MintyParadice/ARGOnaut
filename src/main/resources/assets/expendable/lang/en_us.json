@@ -1,0 +1,14 @@
+{
+  "itemGroup.expendable": "Core",
+  "block.expendable.felshale_block": "Felshale",
+  "block.expendable.iron_plating": "Iron Plating",
+  "item.expendable.felshale": "Felshale Chunk",
+
+  "expendable.configuration.title": "Example Mod Configs",
+  "expendable.configuration.section.expendable.common.toml": "Example Mod Configs",
+  "expendable.configuration.section.expendable.common.toml.title": "Example Mod Configs",
+  "expendable.configuration.items": "Item List",
+  "expendable.configuration.logDirtBlock": "Log Dirt Block",
+  "expendable.configuration.magicNumberIntroduction": "Magic Number Text",
+  "expendable.configuration.magicNumber": "Magic Number"
+}
