@@ -1,0 +1,14 @@
+{
+  "itemGroup.dust": "Core",
+  "block.dust.felshale_block": "Felshale",
+  "block.dust.iron_plating": "Iron Plating",
+  "item.dust.felshale": "Felshale Chunk",
+
+  "dust.configuration.title": "Example Mod Configs",
+  "dust.configuration.section.dust.common.toml": "Example Mod Configs",
+  "dust.configuration.section.dust.common.toml.title": "Example Mod Configs",
+  "dust.configuration.items": "Item List",
+  "dust.configuration.logDirtBlock": "Log Dirt Block",
+  "dust.configuration.magicNumberIntroduction": "Magic Number Text",
+  "dust.configuration.magicNumber": "Magic Number"
+}

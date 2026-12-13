@@ -1,4 +1,4 @@
-package net.mintyparadice.expendable.blocks;
+package net.mintyparadice.dust.blocks;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -6,8 +6,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.mintyparadice.expendable.Expendable;
-import net.mintyparadice.expendable.item.ModItems;
+import net.mintyparadice.dust.DUST;
+import net.mintyparadice.dust.item.ModItems;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 public class ModBlocks {
 
     public static final DeferredRegister.Blocks BLOCKS =
-            DeferredRegister.createBlocks(Expendable.MOD_ID);
+            DeferredRegister.createBlocks(DUST.MOD_ID);
 
     public static final DeferredBlock<Block> FELSHALE_BLOCK = registerBlock("felshale_block",
             () -> new Block(BlockBehaviour.Properties.of()
