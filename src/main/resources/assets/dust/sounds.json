@@ -1,0 +1,14 @@
+{
+  "revolver_shot": {
+    "subtitle": "subtitles.dust.revolver_shot",
+    "sounds": [
+      "dust:revolver_shot_0"
+    ]
+  },
+  "revolver_reload": {
+    "subtitle": "subtitles.dust.revolver_reload",
+    "sounds": [
+      "dust:revolver_reload_0"
+    ]
+  }
+}

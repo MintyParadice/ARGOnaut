@@ -1,6 +1,8 @@
 package net.mintyparadice.dust;
 
 import net.mintyparadice.dust.blocks.ModBlocks;
+import net.mintyparadice.dust.entity.ModEntities;
+import net.mintyparadice.dust.item.ModDataComponents;
 import net.mintyparadice.dust.item.ModItems;
 import org.slf4j.Logger;
 
@@ -36,6 +38,10 @@ public class DUST {
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModEntities.register(modEventBus);
+        ModDataComponents.register(modEventBus);
+        ModSounds.register(modEventBus);
+
         // Register the item to a creative tab
 
         modEventBus.addListener(this::addCreative);
