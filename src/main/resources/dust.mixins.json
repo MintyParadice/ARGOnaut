@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.mintyparadice.dust.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "dust.refmap.json",
+  "mixins": [
+    "BlockExhaustionMixin",
+    "EntityStaminaMixin",
+    "FoodDataMixin",
+    "LivingEntityPlayerMovementMixin",
+    "PlayerExhaustionMixin",
+    "PlayerFoodDataMixin",
+    "PlayerFoodGainMixin",
+    "PlayerMovementSpeedMixin",
+    "SaturationEffectMixin",
+    "ServerPlayerExhaustionMixin",
+    "ServerPlayerInputMixin"
+  ],
+  "client": [
+    "HudFoodMixin",
+    "LocalPlayerStaminaMixin",
+    "PlayerSprintMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

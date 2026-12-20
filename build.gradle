@@ -27,6 +27,7 @@ sourceSets.main.resources {
 }
 
 repositories {
+    maven { url = "https://repo.spongepowered.org/repository/maven-public/" }
     // Add here additional repositories if required by some of the dependencies below.
 }
 
@@ -116,6 +117,8 @@ configurations {
 }
 
 dependencies {
+    compileOnly "org.spongepowered:mixin:${mixin_version}"
+    annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -138,6 +141,19 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 }
+
+def mixinGeneratedResources = layout.buildDirectory.dir("generated/mixinResources")
+def mixinRefmap = mixinGeneratedResources.map { it.file("dust.refmap.json") }
+sourceSets.main.resources.srcDir(mixinGeneratedResources)
+tasks.named("compileJava", JavaCompile).configure {
+    options.compilerArgs.add("-AoutRefMapFile=${mixinRefmap.get().asFile.absolutePath}")
+    outputs.file(mixinRefmap)
+    doFirst { mixinGeneratedResources.get().asFile.mkdirs() }
+    doLast {
+        if (!mixinRefmap.get().asFile.exists()) mixinRefmap.get().asFile.text = '{"mappings": {}}'
+    }
+}
+tasks.named("processResources", ProcessResources).configure { dependsOn(tasks.named("compileJava")) }
 
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.

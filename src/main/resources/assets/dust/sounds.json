@@ -1,0 +1,45 @@
+{
+  "hunger_drain": {
+    "sounds": [
+      "dust:player/hunger_drain_1",
+      "dust:player/hunger_drain_2",
+      "dust:player/hunger_drain_3"
+    ]
+  },
+  "low_hunger": {
+    "sounds": [
+      "dust:player/low_hunger_1",
+      "dust:player/low_hunger_2"
+    ]
+  },
+  "sprint_start": {
+    "sounds": [
+      "dust:player/sprint_start_1",
+      "dust:player/sprint_start_2",
+      "dust:player/sprint_start_3"
+    ]
+  },
+  "jump": {
+    "sounds": [
+      "dust:player/jump_1",
+      "dust:player/jump_2",
+      "dust:player/jump_3"
+    ]
+  },
+  "minor_healing": {
+    "sounds": [
+      "dust:player/minor_healing_1",
+      "dust:player/minor_healing_2",
+      "dust:player/minor_healing_3",
+      "dust:player/minor_healing_4",
+      "dust:player/minor_healing_5"
+    ]
+  },
+  "major_healing": {
+    "sounds": [
+      "dust:player/major_healing_1",
+      "dust:player/major_healing_2",
+      "dust:player/major_healing_3"
+    ]
+  }
+}

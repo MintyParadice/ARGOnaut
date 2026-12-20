@@ -19,19 +19,22 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(DUST.MOD_ID);
 
-    public static final DeferredBlock<Block> FELSHALE_BLOCK = registerBlock("felshale_block",
+    public static final DeferredBlock<Block> FELSHALE_BLOCK = registerBlock(
+            "felshale_block",
             () -> new Block(BlockBehaviour.Properties.of()
                     .strength(4f)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)
-                    .mapColor(MapColor.COLOR_BLACK)));
-    public static final DeferredBlock<Block> IRON_PLATING = registerBlock("iron_plating",
+                    .mapColor(MapColor.COLOR_BLACK))
+    );
+    public static final DeferredBlock<Block> IRON_PLATING = registerBlock(
+            "iron_plating",
             () -> new Block(BlockBehaviour.Properties.of()
                     .strength(4f)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.METAL)
-                    .mapColor(MapColor.TERRACOTTA_WHITE)));
-
+                    .mapColor(MapColor.TERRACOTTA_WHITE))
+    );
 
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
@@ -39,11 +42,15 @@ public class ModBlocks {
         registerBlockItem(name, toReturn);
         return toReturn;
     }
+
+
     private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block) {
-        ModItems.ITEMS.register(name, ()-> new BlockItem(block.get(), new Item.Properties()));
+        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }
+
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
     }
+
 }
