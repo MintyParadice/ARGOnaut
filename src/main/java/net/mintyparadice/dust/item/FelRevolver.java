@@ -21,7 +21,7 @@ import java.util.List;
 public class FelRevolver extends Item {
 
     public static final int MAX_AMMO = 6;
-    private static final int FIRE_COOLDOWN_TICKS = 10;       // 0.5 seconds between shots
+    private static final int FIRE_COOLDOWN_TICKS = 5;       // 0.5 seconds between shots
     private static final int EMPTY_COOLDOWN_TICKS = 30;      // 1.5 seconds after the final shot
     private static final int LOAD_BULLET_COOLDOWN_TICKS = 4; // 0.2 seconds per bullet loaded
 

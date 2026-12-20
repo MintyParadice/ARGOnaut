@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:block/cube_all",
 	"textures": {
-		"all": "expendable:block/iron_plating"
+		"all": "dust:block/iron_plating"
 	}
 }
