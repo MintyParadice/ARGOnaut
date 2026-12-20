@@ -1,5 +1,11 @@
 package net.mintyparadice.dust;
 
+import net.mintyparadice.dust.blocks.ModBlocks;
+import net.mintyparadice.dust.entity.ModEntities;
+import net.mintyparadice.dust.item.ModDataComponents;
+import net.mintyparadice.dust.item.ModItems;
+import org.slf4j.Logger;
+
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.mintyparadice.dust.blocks.ModBlocks;
@@ -44,6 +50,10 @@ public class DUST {
         ModSounds.SOUNDS.register(modEventBus);
         modEventBus.addListener(SurvivalEvents::modifyPlayerAttributes);
         NeoForge.EVENT_BUS.register(new SurvivalEvents());
+        ModEntities.register(modEventBus);
+        ModDataComponents.register(modEventBus);
+        ModSounds.register(modEventBus);
+
         // Register the item to a creative tab
 
         modEventBus.addListener(this::addCreative);

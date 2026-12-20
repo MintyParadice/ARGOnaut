@@ -10,10 +10,15 @@ import net.mintyparadice.dust.client.MovementOverlayState;
 import net.mintyparadice.dust.event.ClientModEventBusEvents;
 import net.mintyparadice.dust.hunger.FoodGainMath;
 import net.mintyparadice.dust.tooltip.FoodValueTooltipData;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.mintyparadice.dust.entity.ModEntities;
+import net.mintyparadice.dust.item.FelRevolver;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -21,11 +26,13 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
-// This class will not load on dedicated servers. Accessing client side code from here is safe.
-@Mod(value = DUST.MOD_ID, dist = Dist.CLIENT)
-// You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
-@EventBusSubscriber(modid = DUST.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = DUST.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class DUSTClient {
 
     public DUSTClient(IEventBus modEventBus, ModContainer container) {
@@ -37,12 +44,36 @@ public class DUSTClient {
         modEventBus.addListener(ClientModEventBusEvents::registerFoodTooltipComponent);
     }
 
+    public static final KeyMapping RELOAD_KEY = new KeyMapping(
+            "key.dust.reload",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_R,
+            "key.categories.dust"
+    );
 
     @SubscribeEvent
-    static void onClientSetup(FMLClientSetupEvent event) {
-        // Some client setup code
-        DUST.LOGGER.info("HELLO FROM CLIENT SETUP");
-        DUST.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.BULLET.get(), ThrownItemRenderer::new);
+    }
+
+
+    @SubscribeEvent
+    public static void registerKeys(RegisterKeyMappingsEvent event) {
+        event.register(RELOAD_KEY);
+    }
+
+    @EventBusSubscriber(modid = DUST.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
+    public static class ClientGameEvents {
+        @SubscribeEvent
+        public static void onClientTick(ClientTickEvent.Post event) {
+            while (RELOAD_KEY.consumeClick()) {
+                Minecraft mc = Minecraft.getInstance();
+                if (mc.player != null && (mc.player.getMainHandItem().getItem() instanceof FelRevolver
+                        || mc.player.getOffhandItem().getItem() instanceof FelRevolver)) {
+                    PacketDistributor.sendToServer(new ModNetworking.ReloadRevolverPayload());
+                }
+            }
+        }
     }
 
 

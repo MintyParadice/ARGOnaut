@@ -16,6 +16,15 @@ public class ModItems {
     );
 
 
+    public static final DeferredItem<Item> FEL_REVOLVER = ITEMS.register("fel_revolver",
+            () -> new FelRevolver(new Item.Properties()
+                    .stacksTo(1)
+                    .component(ModDataComponents.AMMO.get(), FelRevolver.MAX_AMMO)));
+
+    public static final DeferredItem<Item> BULLET = ITEMS.register("bullet",
+            () -> new Item(new Item.Properties()
+                    .stacksTo(16)));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

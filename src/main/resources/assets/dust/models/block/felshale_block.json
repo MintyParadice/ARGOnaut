@@ -1,6 +1,8 @@
 {
-	"parent": "minecraft:block/cube_all",
+	"parent": "minecraft:block/cube_bottom_top",
 	"textures": {
-		"all": "expendable:block/felshale"
+		"top": "dust:block/felshale_top",
+		"bottom": "dust:block/felshale_top",
+		"side": "dust:block/felshale_block"
 	}
 }
