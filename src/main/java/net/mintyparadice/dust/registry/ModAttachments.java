@@ -1,10 +1,15 @@
 package net.mintyparadice.dust.registry;
 
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.mintyparadice.dust.DUST;
 import net.mintyparadice.dust.hunger.ConfigAttributeBaseData;
 import net.mintyparadice.dust.stamina.StaminaData;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.*;
+
+import java.util.function.Supplier;
+
+import static net.neoforged.neoforge.registries.NeoForgeRegistries.ATTACHMENT_TYPES;
 
 public final class ModAttachments {
 
@@ -18,8 +23,14 @@ public final class ModAttachments {
                     .serialize(ConfigAttributeBaseData.CODEC).copyOnDeath().build()
     );
 
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> SWORD_ANCHORED =
+            ATTACHMENTS.register("sword_anchor", () -> AttachmentType.builder(() -> false)
+                    .sync(ByteBufCodecs.BOOL)
+                    .build());
+
 
     private ModAttachments() {
+
     }
 
 }
