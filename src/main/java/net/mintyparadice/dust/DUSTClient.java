@@ -75,6 +75,7 @@ public class DUSTClient {
             pose.mulPose(Axis.ZP.rotationDegrees(15.0F));
         }
 
+
         @SubscribeEvent
         public static void onClientTick(ClientTickEvent.Post event) {
             Minecraft mc = Minecraft.getInstance();
