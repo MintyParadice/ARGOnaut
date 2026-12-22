@@ -12,9 +12,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.mintyparadice.dust.ModSounds;
 import net.mintyparadice.dust.entity.BulletEntity;
 import net.mintyparadice.dust.entity.ModEntities;
+import net.mintyparadice.dust.registry.ModSounds;
 
 import java.util.List;
 

@@ -16,13 +16,17 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> JUMP = register("jump");
     public static final DeferredHolder<SoundEvent, SoundEvent> MINOR_HEALING = register("minor_healing");
     public static final DeferredHolder<SoundEvent, SoundEvent> MAJOR_HEALING = register("major_healing");
+    public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_SHOT =
+            register("revolver_shot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> REVOLVER_RELOAD =
+            register("revolver_reload");
 
 
     private ModSounds() {
     }
 
 
-    private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
+    public static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(DUST.MOD_ID, name)));
     }
 

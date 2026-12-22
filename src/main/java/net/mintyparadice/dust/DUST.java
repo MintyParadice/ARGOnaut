@@ -7,6 +7,7 @@ import net.mintyparadice.dust.item.ModItems;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.mintyparadice.dust.blocks.ModBlocks;
 import net.mintyparadice.dust.event.SurvivalEvents;
@@ -47,12 +48,12 @@ public class DUST {
         ModBlocks.register(modEventBus);
         ModAttributes.ATTRIBUTES.register(modEventBus);
         ModAttachments.ATTACHMENTS.register(modEventBus);
-        ModSounds.SOUNDS.register(modEventBus);
         modEventBus.addListener(SurvivalEvents::modifyPlayerAttributes);
-        NeoForge.EVENT_BUS.register(new SurvivalEvents());
+        NeoForge.EVENT_BUS.register(SurvivalEvents.class);
         ModEntities.register(modEventBus);
         ModDataComponents.register(modEventBus);
-        ModSounds.register(modEventBus);
+        ModSounds.SOUNDS.register(modEventBus);
+
 
         // Register the item to a creative tab
 
