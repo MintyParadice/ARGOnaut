@@ -77,6 +77,11 @@ public class DUST {
             event.accept(ModBlocks.FELSHALE_BLOCK);
             event.accept(ModBlocks.IRON_PLATING);
         }
+
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(ModItems.FEL_REVOLVER);
+            event.accept(ModItems.BULLET);
+        }
     }
 
 
