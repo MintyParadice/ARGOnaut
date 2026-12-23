@@ -25,6 +25,9 @@ public class ModItems {
             () -> new Item(new Item.Properties()
                     .stacksTo(16)));
 
+    public static final DeferredItem<Item> BULLET_HOLE = ITEMS.register("bullet_hole",
+            () -> new Item(new Item.Properties()));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

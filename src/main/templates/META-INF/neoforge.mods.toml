@@ -91,3 +91,10 @@ side = "BOTH"
 # stop your mod loading on the server for example.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+
+[[dependencies.dust]]
+modId="geckolib"
+type="required"
+versionRange="[4.0,)"
+ordering="NONE"
+side="BOTH"

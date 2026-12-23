@@ -15,6 +15,7 @@ import net.mintyparadice.dust.client.HealthOverlayState;
 import net.mintyparadice.dust.client.HungerClientState;
 import net.mintyparadice.dust.client.MovementOverlayState;
 import net.mintyparadice.dust.entity.ModEntities;
+import net.mintyparadice.dust.entity.client.BulletRenderer;
 import net.mintyparadice.dust.event.ClientModEventBusEvents;
 import net.mintyparadice.dust.hunger.FoodGainMath;
 import net.mintyparadice.dust.item.FelRevolver;
@@ -51,7 +52,8 @@ public class DUSTClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.BULLET.get(), ThrownItemRenderer::new);
+        //event.registerEntityRenderer(ModEntities.BULLET.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.BULLET.get(), BulletRenderer::new);
     }
 
     @SubscribeEvent

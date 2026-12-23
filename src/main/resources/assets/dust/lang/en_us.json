@@ -1,6 +1,8 @@
 {
   "itemGroup.dust": "Core",
   "block.dust.felshale_block": "Felshale",
+  "item.dust.fel_revolver": "Felspade",
+  "item.dust.bullet": "Bullet",
   "block.dust.iron_plating": "Iron Plating",
   "item.dust.felshale": "Felshale Chunk",
   "dust.configuration.title": "Example Mod Configs",
